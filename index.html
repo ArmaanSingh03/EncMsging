@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You 🌹</title>
+<style>
+  :root {
+    --blush: #f9d5df;
+    --blush-deep: #f4a7b9;
+    --ivory: #fffaf0;
+    --rose: #b0183f;
+    --rose-deep: #7a0f2b;
+    --ink: #3d1a22;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    font-family: "Segoe UI", -apple-system, Roboto, "Helvetica Neue", sans-serif;
+    color: var(--ink);
+    background: radial-gradient(circle at top, #fff3f6 0%, var(--blush) 60%, #f3bfcc 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  h1, h2, .script {
+    font-family: "Playfair Display", "Georgia", "Times New Roman", serif;
+  }
+
+  /* ---------- Decorative layer ---------- */
+  .deco { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  .corner { position: absolute; width: 120px; opacity: 0.9; }
+  .corner.tl { top: -10px; left: -20px; transform: rotate(-20deg); }
+  .corner.tr { top: -10px; right: -20px; transform: rotate(20deg) scaleX(-1); }
+  .corner.bl { bottom: -10px; left: -20px; transform: rotate(160deg); }
+  .corner.br { bottom: -10px; right: -20px; transform: rotate(200deg) scaleX(-1); }
+  .rose { position: absolute; font-size: 42px; filter: drop-shadow(0 2px 4px rgba(122,15,43,.25)); }
+  .rose.r1 { top: 8%; left: 6%; }
+  .rose.r2 { top: 14%; right: 8%; font-size: 34px; }
+  .rose.r3 { bottom: 12%; left: 10%; font-size: 36px; }
+  .rose.r4 { bottom: 8%; right: 6%; font-size: 46px; }
+  .cone { position: absolute; font-size: 38px; }
+  .cone.c1 { top: 60%; left: 3%; transform: rotate(-12deg); }
+  .cone.c2 { top: 30%; right: 3%; transform: rotate(10deg); }
+
+  .petal {
+    position: absolute;
+    top: -40px;
+    width: 14px;
+    height: 20px;
+    background: linear-gradient(135deg, #fff, #f4a7b9);
+    border-radius: 0 80% 0 80%;
+    opacity: 0.8;
+    animation: fall linear infinite;
+  }
+  @keyframes fall {
+    0%   { transform: translate3d(0, 0, 0) rotate(0deg); }
+    50%  { transform: translate3d(30px, 50vh, 0) rotate(180deg); }
+    100% { transform: translate3d(-20px, 110vh, 0) rotate(360deg); }
+  }
+
+  /* ---------- Layout ---------- */
+  .screen {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+  }
+
+  /* ---------- Lock card ---------- */
+  .lock-card {
+    position: relative;
+    width: 100%;
+    max-width: 380px;
+    padding: 36px 26px 30px;
+    border-radius: 26px;
+    background: rgba(255, 250, 240, 0.55);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,.7);
+    box-shadow: 0 18px 40px rgba(122,15,43,.18);
+    text-align: center;
+    transition: opacity .6s ease, transform .6s ease;
+  }
+  .lock-card.hide { opacity: 0; transform: scale(.96); pointer-events: none; }
+  .lock-card.gone { display: none; }
+  .bow-accent {
+    width: 90px;
+    height: 56px;
+    margin: -62px auto 10px;
+    display: block;
+  }
+  .lock-card h1 { font-size: 1.7rem; margin: 6px 0 8px; color: var(--rose); font-weight: 700; }
+  .lock-card p { margin: 0 0 20px; font-size: 0.98rem; line-height: 1.5; }
+
+  .field {
+    position: rel
