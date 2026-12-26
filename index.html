@@ -96,4 +96,316 @@
   .lock-card p { margin: 0 0 20px; font-size: 0.98rem; line-height: 1.5; }
 
   .field {
-    position: rel
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: #fff;
+    border-radius: 999px;
+    border: 1px solid #efc3ce;
+    padding: 0 6px 0 18px;
+  }
+  .field input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: 16px; /* prevents iOS zoom */
+    padding: 14px 0;
+    background: transparent;
+    color: var(--ink);
+    font-family: inherit;
+    min-width: 0;
+  }
+  .toggle {
+    border: none;
+    background: transparent;
+    font-size: 1.1rem;
+    padding: 8px 10px;
+    cursor: pointer;
+    color: var(--rose);
+    width: auto;
+    margin: 0;
+  }
+
+  .unlock-btn {
+    margin-top: 18px;
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 999px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #fff;
+    cursor: pointer;
+    background: linear-gradient(135deg, var(--blush-deep), var(--rose));
+    box-shadow: 0 8px 18px rgba(176,24,63,.3);
+    transition: transform .15s ease;
+  }
+  .unlock-btn:active { transform: scale(.98); }
+  .unlock-btn:disabled { opacity: .6; cursor: wait; }
+
+  .error {
+    min-height: 1.3em;
+    margin-top: 12px;
+    font-size: 0.92rem;
+    color: #c62828;
+  }
+
+  /* ---------- Letter view ---------- */
+  .letter-wrap {
+    display: none;
+    width: 100%;
+    max-width: 620px;
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity .8s ease, transform .8s ease;
+  }
+  .letter-wrap.show { display: block; }
+  .letter-wrap.in { opacity: 1; transform: translateY(0); }
+
+  .letter {
+    position: relative;
+    background: var(--ivory);
+    border-radius: 18px;
+    padding: 46px 28px 34px;
+    box-shadow: 0 20px 44px rgba(122,15,43,.22), inset 0 0 0 1px rgba(176,24,63,.12);
+    background-image:
+      radial-gradient(circle at 0 0, rgba(249,213,223,.5), transparent 40%),
+      radial-gradient(circle at 100% 100%, rgba(249,213,223,.5), transparent 40%);
+  }
+  .letter .letter-bow { width: 90px; height: 56px; display: block; margin: -70px auto 6px; }
+  .letter .roses { text-align: center; font-size: 26px; letter-spacing: 6px; margin-bottom: 8px; }
+  .letter h2 {
+    text-align: center;
+    color: var(--rose);
+    font-size: 1.6rem;
+    margin: 4px 0 18px;
+    font-weight: 700;
+  }
+  .letter-text {
+    font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+    font-size: 1.12rem;
+    line-height: 1.9;
+    color: var(--ink);
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    margin: 0;
+  }
+  .letter .signature {
+    text-align: right;
+    margin-top: 22px;
+    font-size: 1.4rem;
+    color: var(--rose);
+  }
+  .lock-again {
+    display: block;
+    margin: 22px auto 0;
+    padding: 12px 28px;
+    border: none;
+    border-radius: 999px;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    background: linear-gradient(135deg, var(--blush-deep), var(--rose));
+    box-shadow: 0 8px 18px rgba(176,24,63,.3);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .petal { animation: none; display: none; }
+    .lock-card, .letter-wrap { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Reusable ribbon bow (decorative hair/gift ribbon, not an archery bow) -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="ribbon-bow" viewBox="0 0 100 60">
+      <path d="M50 30 C30 4 4 8 10 30 C4 52 30 56 50 30 Z" fill="#f4a7b9" stroke="#e58aa3" stroke-width="1"/>
+      <path d="M50 30 C70 4 96 8 90 30 C96 52 70 56 50 30 Z" fill="#f9bfcd" stroke="#e58aa3" stroke-width="1"/>
+      <path d="M46 34 L36 58 L44 55 L48 59 L54 58 L60 55 L64 58 Z" fill="#e58aa3"/>
+      <rect x="44" y="22" width="12" height="16" rx="4" fill="#c81d4e"/>
+      <path d="M30 16 Q34 20 30 26" stroke="#fff" stroke-width="1.5" fill="none" opacity=".6"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="deco" aria-hidden="true">
+  <svg class="corner tl" viewBox="0 0 100 60"><use href="#ribbon-bow"/></svg>
+  <svg class="corner tr" viewBox="0 0 100 60"><use href="#ribbon-bow"/></svg>
+  <svg class="corner bl" viewBox="0 0 100 60"><use href="#ribbon-bow"/></svg>
+  <svg class="corner br" viewBox="0 0 100 60"><use href="#ribbon-bow"/></svg>
+  <span class="rose r1">🌹</span>
+  <span class="rose r2">🤍</span>
+  <span class="rose r3">🤍</span>
+  <span class="rose r4">🌹</span>
+  <span class="cone c1">🍦</span>
+  <span class="cone c2">🍨</span>
+  <div id="petals"></div>
+</div>
+
+<main class="screen">
+
+  <!-- LOCK CARD -->
+  <section class="lock-card" id="lockCard">
+    <svg class="bow-accent" viewBox="0 0 100 60"><use href="#ribbon-bow"/></svg>
+    <h1>Hello, my love</h1>
+    <p>I wrote something just for you.<br>Please enter the secret key to open it.</p>
+
+    <div class="field">
+      <input type="password" id="keyInput" placeholder="Secret key" autocomplete="off" aria-label="Secret key">
+      <button type="button" class="toggle" id="toggleKey" aria-label="Show or hide key">👁</button>
+    </div>
+
+    <button type="button" class="unlock-btn" id="unlockBtn">Unlock 💗</button>
+    <div class="error" id="errorMsg" role="alert"></div>
+  </section>
+
+  <!-- LETTER VIEW -->
+  <section class="letter-wrap" id="letterWrap">
+    <div class="letter">
+      <svg class="letter-bow" viewBox="0 0 100 60"><use href="#ribbon-bow"/></svg>
+      <div class="roses">🌹 🤍 🌹</div>
+      <h2 class="script">With all my heart</h2>
+      <p class="letter-text" id="letterText"></p>
+      <div class="signature script">— Forever yours 🌹</div>
+    </div>
+    <button type="button" class="lock-again" id="lockAgainBtn">Lock Again 🔒</button>
+  </section>
+
+</main>
+
+<script>
+/* ============================================================
+   PASTE YOUR ENCRYPTED VALUES HERE (from encryptor.html)
+   ============================================================ */
+const ENCRYPTED_DATA = { salt: "PASTE_SALT", iv: "PASTE_IV", ciphertext: "PASTE_CIPHERTEXT" };
+/* ============================================================ */
+
+const $ = id => document.getElementById(id);
+
+function b64ToBytes(b64) {
+  const bin = atob(b64);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+
+async function deriveKey(password, salt) {
+  const enc = new TextEncoder();
+  const baseKey = await crypto.subtle.importKey(
+    "raw", enc.encode(password), "PBKDF2", false, ["deriveKey"]
+  );
+  return crypto.subtle.deriveKey(
+    { name: "PBKDF2", salt: salt, iterations: 200000, hash: "SHA-256" },
+    baseKey,
+    { name: "AES-GCM", length: 256 },
+    false,
+    ["decrypt"]
+  );
+}
+
+async function decryptMessage(password) {
+  const salt = b64ToBytes(ENCRYPTED_DATA.salt);
+  const iv = b64ToBytes(ENCRYPTED_DATA.iv);
+  const ciphertext = b64ToBytes(ENCRYPTED_DATA.ciphertext);
+  const key = await deriveKey(password, salt);
+  const plainBuf = await crypto.subtle.decrypt({ name: "AES-GCM", iv: iv }, key, ciphertext);
+  return new TextDecoder().decode(plainBuf);
+}
+
+function isPlaceholderSet() {
+  return !ENCRYPTED_DATA.salt.startsWith("PASTE_") &&
+         !ENCRYPTED_DATA.iv.startsWith("PASTE_") &&
+         !ENCRYPTED_DATA.ciphertext.startsWith("PASTE_");
+}
+
+/* ---------- Floating petals ---------- */
+(function makePetals() {
+  const wrap = $("petals");
+  const count = 16;
+  for (let i = 0; i < count; i++) {
+    const p = document.createElement("span");
+    p.className = "petal";
+    p.style.left = Math.random() * 100 + "%";
+    p.style.animationDuration = (8 + Math.random() * 8) + "s";
+    p.style.animationDelay = (-Math.random() * 12) + "s";
+    p.style.transform = `scale(${0.6 + Math.random() * 0.8})`;
+    wrap.appendChild(p);
+  }
+})();
+
+/* ---------- Show / hide key ---------- */
+$("toggleKey").addEventListener("click", () => {
+  const input = $("keyInput");
+  const showing = input.type === "text";
+  input.type = showing ? "password" : "text";
+  $("toggleKey").textContent = showing ? "👁" : "🙈";
+});
+
+/* ---------- Unlock ---------- */
+$("unlockBtn").addEventListener("click", async () => {
+  const password = $("keyInput").value;
+  const errorEl = $("errorMsg");
+  errorEl.textContent = "";
+
+  if (!password) {
+    errorEl.textContent = "Please enter your secret key.";
+    return;
+  }
+  if (!isPlaceholderSet()) {
+    errorEl.textContent = "Encrypted data has not been set yet.";
+    return;
+  }
+
+  const btn = $("unlockBtn");
+  btn.disabled = true;
+  btn.textContent = "Unlocking…";
+
+  try {
+    const plaintext = await decryptMessage(password);
+    $("letterText").textContent = plaintext;
+
+    const card = $("lockCard");
+    card.classList.add("hide");
+    setTimeout(() => {
+      card.classList.add("gone");
+      const wrap = $("letterWrap");
+      wrap.classList.add("show");
+      requestAnimationFrame(() => wrap.classList.add("in"));
+    }, 600);
+
+    $("keyInput").value = "";
+  } catch (e) {
+    errorEl.textContent = "Incorrect key. Please try again. 💔";
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Unlock 💗";
+  }
+});
+
+$("keyInput").addEventListener("keydown", e => {
+  if (e.key === "Enter") $("unlockBtn").click();
+});
+
+/* ---------- Lock again ---------- */
+$("lockAgainBtn").addEventListener("click", () => {
+  $("letterText").textContent = "";
+  $("keyInput").value = "";
+  $("keyInput").type = "password";
+  $("toggleKey").textContent = "👁";
+  $("errorMsg").textContent = "";
+
+  const wrap = $("letterWrap");
+  wrap.classList.remove("in");
+  setTimeout(() => {
+    wrap.classList.remove("show");
+    const card = $("lockCard");
+    card.classList.remove("gone");
+    requestAnimationFrame(() => card.classList.remove("hide"));
+  }, 800);
+});
+</script>
+</body>
+</html>
