@@ -250,12 +250,12 @@
   <!-- LOCK CARD -->
   <section class="lock-card" id="lockCard">
     <svg class="bow-accent" viewBox="0 0 100 60"><use href="#ribbon-bow"/></svg>
-    <h1>Hello, my dear</h1>
-    <p>I wrote something just for you.<br>Please enter the secret key to open it.</p>
+    <h1>Hello ji...</h1>
+    <p>I wrote something for you.<br>Please enter the secret key to open it.</p>
 
     <div class="field">
       <input type="password" id="keyInput" placeholder="Secret key" autocomplete="off" aria-label="Secret key">
-      <button type="button" class="toggle" id="toggleKey" aria-label="Show or hide key">👁</button>
+      <button type="button" class="toggle" id="toggleKey" aria-label="Show or hide key">🔑</button>
     </div>
 
     <button type="button" class="unlock-btn" id="unlockBtn">Unlock 💗</button>
@@ -398,7 +398,7 @@ $("lockAgainBtn").addEventListener("click", () => {
   $("letterText").textContent = "";
   $("keyInput").value = "";
   $("keyInput").type = "password";
-  $("toggleKey").textContent = "👁";
+  $("toggleKey").textContent = "🔑";
   $("errorMsg").textContent = "";
 
   const wrap = $("letterWrap");
