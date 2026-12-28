@@ -255,7 +255,7 @@
 
     <div class="field">
       <input type="password" id="keyInput" placeholder="Secret key" autocomplete="off" aria-label="Secret key">
-      <button type="button" class="toggle" id="toggleKey" aria-label="Show or hide key">🔑</button>
+      <button type="button" class="toggle" id="toggleKey" aria-label="Show or hide key">👁</button>
     </div>
 
     <button type="button" class="unlock-btn" id="unlockBtn">Unlock 💗</button>
@@ -269,7 +269,7 @@
       <div class="roses">🌹 🤍 🌹</div>
       <h2 class="script">Hope u feel it...</h2>
       <p class="letter-text" id="letterText"></p>
-      <div class="signature script">— Yours Truly 🌹</div>
+      <div class="signature script">— Yours Truly...🌹</div>
     </div>
     <button type="button" class="lock-again" id="lockAgainBtn">Lock Again 🔒</button>
   </section>
@@ -345,7 +345,7 @@ $("toggleKey").addEventListener("click", () => {
   const input = $("keyInput");
   const showing = input.type === "text";
   input.type = showing ? "password" : "text";
-  $("toggleKey").textContent = showing ? "👁" : "🙈";
+  $("toggleKey").textContent = showing ? "👁" : "༗";
 });
 
 /* ---------- Unlock ---------- */
@@ -398,7 +398,7 @@ $("lockAgainBtn").addEventListener("click", () => {
   $("letterText").textContent = "";
   $("keyInput").value = "";
   $("keyInput").type = "password";
-  $("toggleKey").textContent = "🔑";
+  $("toggleKey").textContent = "👁";
   $("errorMsg").textContent = "";
 
   const wrap = $("letterWrap");
